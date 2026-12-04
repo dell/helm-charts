@@ -17,6 +17,41 @@ A Helm chart for deploying the Dell CSI Driver for PowerStore on Kubernetes. Ena
 helm install my-powerstore ./csi-powerstore -f values.yaml
 ```
 
+## NVMe-CLI Binary Path
+
+Use `nvmeCliPath` when nvme-cli is not installed at a default location on the worker nodes, for example on immutable operating systems such as Talos, Flatcar, or Bottlerocket.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `nvmeCliPath` | string | `""` | Absolute path to the nvme-cli binary on the worker nodes. When non-empty, the chart sets `X_CSI_NVME_CLI_PATH` in the node DaemonSet `driver` container. Controller pods are not affected. |
+
+Behavior:
+
+- **Empty or not set (default):** no environment variable is injected. The driver checks `/sbin/nvme`, `/usr/sbin/nvme`, then `/usr/local/sbin/nvme`.
+- **Set:** the configured path is checked first. If it is missing, a symlink, a directory, or not executable, the driver logs an ERROR and falls back to the default paths.
+- **Invalid:** a relative path, or a path containing `..`, is rejected and NVMe operations are disabled until the value is corrected. The driver does not fall back to the default paths in this case.
+
+Host mounts:
+
+- The PowerStore node DaemonSet already mounts the host filesystem at `/noderoot`, so no additional volume is created for `nvmeCliPath`.
+
+Example:
+
+```yaml
+nvmeCliPath: /usr/local/bin/nvme
+```
+
+When you deploy with the CSM Operator, set the same variable in the driver node environment list instead:
+
+```yaml
+spec:
+  driver:
+    node:
+      envs:
+        - name: X_CSI_NVME_CLI_PATH
+          value: /usr/local/bin/nvme
+```
+
 ## PrometheusRule Alert Rules
 
 ### Overview

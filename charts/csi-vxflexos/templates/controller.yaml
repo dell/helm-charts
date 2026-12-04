@@ -434,6 +434,8 @@ spec:
           image: {{ required "Must provide the authorization sidecar container image." .Values.images.authorization.image }}
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           env:
+            - name: SERVICE_MODE
+              value: "sidecar"
             - name: PROXY_HOST
               value: "{{ .Values.authorization.proxyHost }}"
             - name: SKIP_CERTIFICATE_VALIDATION

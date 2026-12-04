@@ -19,21 +19,13 @@ cert-manager:
 
 authorization:
   # images to use in installation
+  #
+  # CSM Authorization ships as a single consolidated image (v2.7.0+). The service
+  # that runs is selected at runtime via the SERVICE_MODE environment variable
+  # (controller, proxy, role, storage, tenant, or sidecar). Authorization
+  # workloads use this image, with legacy per-service keys still supported.
   images:
-    proxyService:
-      image: quay.io/dell/container-storage-modules/csm-authorization-proxy:v2.6.2
-    tenantService:
-      image: quay.io/dell/container-storage-modules/csm-authorization-tenant:v2.6.2
-    roleService:
-      image: quay.io/dell/container-storage-modules/csm-authorization-role:v2.6.2
-    storageService:
-      image: quay.io/dell/container-storage-modules/csm-authorization-storage:v2.6.2
-    authorizationController:
-      image: quay.io/dell/container-storage-modules/csm-authorization-controller:v2.6.2
-    opa:
-      image: docker.io/openpolicyagent/opa:0.70.0
-    opaKubeMgmt:
-      image: openpolicyagent/kube-mgmt:11.0.14
+    authorization: quay.io/dell/container-storage-modules/csm-authorization:v2.7.0
 
   # hostname used for TLS certificate SANs and OpenShift Route
   # NOTE: additional hostnames can be configured in authorization.gateway.hosts
@@ -170,7 +162,7 @@ redis:
   replicas: 5
   images:
     redis:
-      image: redis:8.10.1-alpine
+      image: redis:8.12.0-alpine
 
 # Optional:
 # Config secret configuration:

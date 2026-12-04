@@ -14,7 +14,16 @@ spec:
     singular: storage
   scope: Namespaced
   versions:
-    - name: v1
+    - additionalPrinterColumns:
+        - description: Detected Unisphere product version (PowerMax only)
+          jsonPath: .status.unisphereVersion
+          name: UnisphereVersion
+          type: string
+        - description: Detected Unisphere REST API version (PowerMax only)
+          jsonPath: .status.restAPIVersion
+          name: RESTAPIVersion
+          type: string
+      name: v1
       schema:
         openAPIV3Schema:
           description: Storage is the Schema for the storages API
@@ -168,6 +177,18 @@ spec:
                       - type
                     type: object
                   type: array
+                restAPIVersion:
+                  description: |-
+                    RESTAPIVersion is the Unisphere REST API version detected on the array,
+                    for example "103".
+                    Needed only for PowerMax; it is left unset for every other array type.
+                  type: string
+                unisphereVersion:
+                  description: |-
+                    UnisphereVersion is the Unisphere product version detected on the array,
+                    for example "10.3.0.0", or "unknown" when it could not be determined.
+                    Needed only for PowerMax; it is left unset for every other array type.
+                  type: string
               type: object
           required:
             - spec

@@ -1,3 +1,4 @@
+# yamllint disable-file
 #
 #
 # Copyright © 2020-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
@@ -550,6 +551,8 @@ spec:
               value: "{{ .Values.exclusiveAccess }}"
             - name: X_CSI_POWERSTORE_NFS_AUTO_SELECT
               value: "{{ .Values.nfsAutoSelect }}"
+            - name: X_CSI_POWERSTORE_ZONE_TOPOLOGY_KEY
+              value: {{ .Values.zoneTopologyKey | default "topology.kubernetes.io/zone" | quote }}
             - name: X_CSI_NFS_ACLS
               value: "{{ .Values.nfsAcls }}"
             {{- if hasKey .Values "disasterRecovery" }}
@@ -621,6 +624,12 @@ spec:
             {{- if eq .Values.controller.healthMonitor.enabled true}}
             - name: X_CSI_HEALTH_MONITOR_ENABLED
               value: "{{ .Values.controller.healthMonitor.enabled }}"
+            {{- end }}
+            {{- end }}
+            {{- if hasKey .Values.controller "zonePoolSelection" }}
+            {{- if .Values.controller.zonePoolSelection.capacityPollInterval }}
+            - name: X_CSI_CAPACITY_POLL_INTERVAL
+              value: "{{ .Values.controller.zonePoolSelection.capacityPollInterval }}"
             {{- end }}
             {{- end }}
             {{- if hasKey .Values.controller "csiAddonsReplication" }}
@@ -704,6 +713,8 @@ spec:
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           image: {{ required "Must provide the authorization sidecar container image." .Values.images.authorization.image | quote }}
           env:
+            - name: SERVICE_MODE
+              value: "sidecar"
             - name: PROXY_HOST
               value: "{{ .Values.authorization.proxyHost }}"
             - name: SKIP_CERTIFICATE_VALIDATION

@@ -20,38 +20,38 @@
 ########################
 csi-powerstore:
   enabled: false
-  version: "v2.18.2"
+  version: "v2.19.0"
   images:
     # "driver" defines the container image, used for the driver container.
     driver:
-      image: quay.io/dell/container-storage-modules/csi-powerstore:v2.18.2
+      image: quay.io/dell/container-storage-modules/csi-powerstore:v2.19.0
     # CSI sidecars
     attacher:
-      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
+      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
     provisioner:
-      image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
+      image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
     snapshotter:
-      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
+      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
     resizer:
-      image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
+      image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
     registrar:
-      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
+      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
     healthmonitor:
       image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
     csiAddons:
-      image: quay.io/csiaddons/k8s-sidecar:v0.15.0
+      image: quay.io/csiaddons/k8s-sidecar:v0.15.1
 
     # CSM sidecars
     replication:
-      image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.16.1
+      image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.17.0
     vgsnapshotter:
       image: quay.io/dell/container-storage-modules/csi-volumegroup-snapshotter:v1.8.1
     podmon:
-      image: quay.io/dell/container-storage-modules/podmon:v1.17.1
+      image: quay.io/dell/container-storage-modules/podmon:v1.18.0
     metadataretriever:
-      image: quay.io/dell/container-storage-modules/csi-metadata-retriever:v1.15.1
+      image: quay.io/dell/container-storage-modules/csi-metadata-retriever:v1.16.0
     authorization:
-      image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.6.2
+      image: quay.io/dell/container-storage-modules/csm-authorization:v2.7.0
   ## Controller ATTRIBUTES
   controller:
     controllerCount: 2
@@ -151,40 +151,40 @@ csi-powermax:
       - endpoint: https://backup-1.unisphe.re:8443
   #    - endpoint: https://primary-2.unisphe.re:8443
   #    - endpoint: https://backup-2.unisphe.re:8443
-  version: "v2.18.3"
+  version: "v2.19.0"
   images:
     # "driver" defines the container image, used for the driver container.
     driver:
-      image: quay.io/dell/container-storage-modules/csi-powermax:v2.18.3
+      image: quay.io/dell/container-storage-modules/csi-powermax:v2.19.0
     csireverseproxy:
-      image: quay.io/dell/container-storage-modules/csipowermax-reverseproxy:v2.17.2
+      image: quay.io/dell/container-storage-modules/csipowermax-reverseproxy:v2.18.0
     # CSI sidecars
     attacher:
-      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
+      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
     provisioner:
-      image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
+      image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
     snapshotter:
-      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
+      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
     resizer:
-      image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
+      image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
     registrar:
-      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
+      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
     healthmonitor:
       image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
     csiAddons:
-      image: quay.io/csiaddons/k8s-sidecar:v0.15.0
+      image: quay.io/csiaddons/k8s-sidecar:v0.15.1
     # CSM sidecars
     replication:
-      image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.16.1
+      image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.17.0
     authorization:
-      image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.6.2
+      image: quay.io/dell/container-storage-modules/csm-authorization:v2.7.0
     migration:
-      image: quay.io/dell/container-storage-modules/dell-csi-migrator:v1.12.1
+      image: quay.io/dell/container-storage-modules/dell-csi-migrator:v1.10.0
     podmon:
-      image: quay.io/dell/container-storage-modules/podmon:v1.17.1
+      image: quay.io/dell/container-storage-modules/podmon:v1.18.0
     # Node rescan sidecar does a rescan on nodes for identifying new paths
     noderescan:
-      image: quay.io/dell/container-storage-modules/dell-csi-node-rescanner:v1.11.1
+      image: quay.io/dell/container-storage-modules/dell-csi-node-rescanner:v1.11.0
   clusterPrefix: ABC
   portGroups: PortGroup1, PortGroup2, PortGroup3
   controller:
@@ -198,6 +198,7 @@ csi-powermax:
     nodeSelector:
     csiAddonsReplication:
       enabled: false
+    strictTopology: false
   node:
     healthMonitor:
       enabled: false
@@ -226,33 +227,33 @@ csi-powermax:
 ########################
 csi-isilon:
   enabled: false
-  version: "v2.18.2"
+  version: "v2.19.0"
   images:
     # "driver" defines the container image, used for the driver container.
     driver:
-      image: quay.io/dell/container-storage-modules/csi-isilon:v2.18.2
+      image: quay.io/dell/container-storage-modules/csi-isilon:v2.19.0
     # CSI sidecars
     attacher:
-      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
+      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
     provisioner:
-      image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
+      image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
     snapshotter:
-      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
+      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
     resizer:
-      image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
+      image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
     registrar:
-      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
+      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
     healthmonitor:
       image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
     # CSM sidecars
     replication:
-      image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.16.1
+      image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.17.0
     podmon:
-      image: quay.io/dell/container-storage-modules/podmon:v1.17.1
+      image: quay.io/dell/container-storage-modules/podmon:v1.18.0
     authorization:
-      image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.6.2
+      image: quay.io/dell/container-storage-modules/csm-authorization:v2.7.0
     metadataretriever:
-      image: quay.io/dell/container-storage-modules/csi-metadata-retriever:v1.15.1
+      image: quay.io/dell/container-storage-modules/csi-metadata-retriever:v1.16.0
   ## Controller ATTRIBUTES
   controller:
     controllerCount: 2
@@ -325,36 +326,36 @@ csi-isilon:
 ########################
 csi-vxflexos:
   enabled: false
-  version: v2.18.1
+  version: v2.19.0
   images:
     # "driver" defines the container image, used for the driver container.
     driver:
-      image: quay.io/dell/container-storage-modules/csi-vxflexos:v2.18.1
+      image: quay.io/dell/container-storage-modules/csi-vxflexos:v2.19.0
     # "powerflexSdc" defines the SDC image for init container.
     powerflexSdc:
-      image: quay.io/dell/storage/powerflex/sdc:5.1.0.2-5
+      image: quay.io/dell/storage/powerflex/sdc:5.2-2
     # CSI sidecars
     attacher:
-      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
+      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
     provisioner:
-      image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
+      image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
     snapshotter:
-      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
+      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
     resizer:
-      image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
+      image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
     registrar:
-      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
+      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
     healthmonitor:
       image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
     # CSM sidecars
     replication:
-      image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.16.1
+      image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.17.0
     vgsnapshotter:
       image: quay.io/dell/container-storage-modules/csi-volumegroup-snapshotter:v1.8.1
     podmon:
-      image: quay.io/dell/container-storage-modules/podmon:v1.17.1
+      image: quay.io/dell/container-storage-modules/podmon:v1.18.0
     authorization:
-      image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.6.2
+      image: quay.io/dell/container-storage-modules/csm-authorization:v2.7.0
   certSecretCount: 0
   controller:
     replication:
@@ -438,34 +439,34 @@ csi-vxflexos:
         - "--ignoreVolumelessPods=false"
   authorization:
     enabled: false
-    sidecarProxyImage: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.6.2
+    sidecarProxyImage: quay.io/dell/container-storage-modules/csm-authorization:v2.7.0
     proxyHost:
 
 ## CSI Unity
 ########################
 csi-unity:
   enabled: false
-  version: "v2.18.1"
+  version: "v2.19.0"
   images:
     # "driver" defines the container image, used for the driver container.
     driver:
-      image: quay.io/dell/container-storage-modules/csi-unity:v2.18.1
+      image: quay.io/dell/container-storage-modules/csi-unity:v2.19.0
     # CSI sidecars
     attacher:
-      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
+      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
     provisioner:
-      image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
+      image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
     snapshotter:
-      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
+      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
     resizer:
-      image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
+      image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
     registrar:
-      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
+      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
     healthmonitor:
       image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
     # CSM sidecars
     podmon:
-      image: quay.io/dell/container-storage-modules/podmon:v1.17.1
+      image: quay.io/dell/container-storage-modules/podmon:v1.18.0
   # certSecretCount: Represents number of certificate secrets, which user is going to create for
   # ssl authentication. (unity-cert-0..unity-cert-n)
   # Allowed values: n, where n > 0

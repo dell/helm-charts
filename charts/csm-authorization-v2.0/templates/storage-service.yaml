@@ -138,9 +138,12 @@ spec:
       serviceAccountName: storage-service
       containers:
       - name: storage-service
-        image: {{ required "Must provide the storage-service image." .Values.authorization.images.storageService.image }}
+        image: {{ required "Must provide the authorization image." (include "csm-authorization.serviceImage" (dict "root" . "legacyKey" "storageService")) }}
         imagePullPolicy: Always
         env:
+          # Selects the service run by the consolidated csm-authorization image.
+          - name: SERVICE_MODE
+            value: "storage"
           {{- $str := "" -}}
           {{- $ns := include "custom.namespace" . -}}
           {{- $replicas := .Values.redis.replicas | int }}
@@ -167,6 +170,9 @@ spec:
         - containerPort: 2112
           name: promhttp
         volumeMounts:
+        - name: grpc-tls
+          mountPath: /etc/csm-authorization/grpc-tls
+          readOnly: true
         - name: config-volume
           mountPath: /etc/karavi-authorization/config
         - name: csm-config-params
@@ -186,6 +192,9 @@ spec:
         {{- end }}
         {{- end }}
       volumes:
+      - name: grpc-tls
+        secret:
+          secretName: csm-grpc-tls
       - name: config-volume
         secret:
           secretName: {{ $configSecretProviderClass.configSecretName | default "karavi-config-secret" }}

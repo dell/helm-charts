@@ -130,6 +130,7 @@ spec:
               mountPath: /dev
             - name: noderoot
               mountPath: /noderoot
+              mountPropagation: "HostToContainer"
             - name: certs
               mountPath: /certs
               readOnly: true

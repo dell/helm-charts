@@ -347,6 +347,9 @@ spec:
             - "--enable-capacity={{ (include "csi-powermax.isStorageCapacitySupported" .) | default false }}"
             - "--capacity-ownerref-level=2"
             - "--capacity-poll-interval={{ .Values.storageCapacity.pollInterval | default "5m" }}"
+            {{- if .Values.controller.strictTopology }}
+            - "--strict-topology"
+            {{- end }}
           env:
             - name: ADDRESS
               value: /var/run/csi/csi.sock
@@ -524,6 +527,8 @@ spec:
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           image: {{ required "Must provide the authorization sidecar container image." .Values.images.authorization.image }}
           env:
+            - name: SERVICE_MODE
+              value: "sidecar"
             - name: PROXY_HOST
               value: "{{ .Values.authorization.proxyHost }}"
             - name: SKIP_CERTIFICATE_VALIDATION
