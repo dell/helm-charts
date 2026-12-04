@@ -1,3 +1,4 @@
+# yamllint disable-file
 {{- $authorizationConfigSecret := lookup "v1" "Secret" .Release.Namespace "karavi-authorization-config" }}
 ---
 apiVersion: v1
@@ -337,6 +338,9 @@ spec:
               mountPath: {{ .Values.kubeletConfigDir }}/plugins/csi-isilon
             - name: volumedevices-path
               mountPath: {{ .Values.kubeletConfigDir }}/plugins/kubernetes.io/csi/volumeDevices
+            - name: csi-path
+              mountPath: {{ .Values.kubeletConfigDir }}/plugins/kubernetes.io/csi
+              mountPropagation: "Bidirectional"
             - name: pods-path
               mountPath: {{ .Values.kubeletConfigDir }}/pods
               mountPropagation: "Bidirectional"
@@ -383,6 +387,8 @@ spec:
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           image: {{ required "Must provide the authorization sidecar container image." .Values.images.authorization.image }}
           env:
+            - name: SERVICE_MODE
+              value: "sidecar"
             - name: PROXY_HOST
               value: "{{ .Values.authorization.proxyHost }}"
             - name: SKIP_CERTIFICATE_VALIDATION
@@ -427,6 +433,10 @@ spec:
         - name: volumedevices-path
           hostPath:
             path: {{ .Values.kubeletConfigDir }}/plugins/kubernetes.io/csi/volumeDevices
+            type: DirectoryOrCreate
+        - name: csi-path
+          hostPath:
+            path: {{ .Values.kubeletConfigDir }}/plugins/kubernetes.io/csi
             type: DirectoryOrCreate
         - name: pods-path
           hostPath:

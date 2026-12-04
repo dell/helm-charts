@@ -1,3 +1,4 @@
+# yamllint disable-file
 {{- $authorizationConfigSecret := lookup "v1" "Secret" .Release.Namespace "karavi-authorization-config" }}
 ---
 apiVersion: v1
@@ -262,6 +263,14 @@ spec:
               value: unix://{{ .Values.kubeletConfigDir }}/plugins/powermax.emc.dell.com/csi_sock
             - name: X_CSI_MODE
               value: node
+            - name: X_CSI_DRIVER_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            {{- with .Values.nvmeCliPath | default "" | trim }}
+            - name: X_CSI_NVME_CLI_PATH
+              value: {{ . | quote }}
+            {{- end }}
             - name: X_CSI_MAX_VOLUMES_PER_NODE
               value: "{{ .Values.maxPowerMaxVolumesPerNode }}"
             - name: X_CSI_PRIVATE_MOUNT_DIR
@@ -569,6 +578,8 @@ spec:
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           image: {{ required "Must provide the authorization sidecar container image." .Values.images.authorization.image }}
           env:
+            - name: SERVICE_MODE
+              value: "sidecar"
             - name: PROXY_HOST
               value: "{{ .Values.authorization.proxyHost }}"
             - name: SKIP_CERTIFICATE_VALIDATION

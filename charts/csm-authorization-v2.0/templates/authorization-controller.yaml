@@ -101,7 +101,7 @@ spec:
       serviceAccountName: authorization-controller
       containers:
       - name: authorization-controller
-        image: {{ required "Must provide the controller image." .Values.authorization.images.authorizationController.image }}
+        image: {{ required "Must provide the authorization image." (include "csm-authorization.serviceImage" (dict "root" . "legacyKey" "authorizationController")) }}
         imagePullPolicy: Always
         args:
           - "--authorization-namespace={{ .Release.Namespace }}"
@@ -112,15 +112,24 @@ spec:
           - "--role-service-address=role-service.{{ .Release.Namespace }}.svc.cluster.local:50051"
           - "--controller-reconcile-interval={{ .Values.authorization.controllerReconcileInterval }}"
         env:
+          # Selects the service run by the consolidated csm-authorization image.
+          - name: SERVICE_MODE
+            value: "controller"
           - name: NAMESPACE
             value: {{ include "custom.namespace" . }}
         volumeMounts:
+        - name: grpc-tls
+          mountPath: /etc/csm-authorization/grpc-tls
+          readOnly: true
         - name: config-volume
           mountPath: /etc/karavi-authorization/config
         ports:
         - containerPort: 50052
           name: http
       volumes:
+      - name: grpc-tls
+        secret:
+          secretName: csm-grpc-tls
       - name: config-volume
         secret:
           secretName: {{ .Values.config.configSecretProviderClass.configSecretName | default "karavi-config-secret" }}

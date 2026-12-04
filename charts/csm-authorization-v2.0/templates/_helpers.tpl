@@ -22,3 +22,24 @@ Return true if proxy-server metrics is enabled
   {{- false -}}
 {{- end -}}
 {{- end -}}
+
+{{/*
+Resolve a service image while preserving compatibility with pre-v2.7.0 values files.
+Authorization services fall back to the consolidated authorization image.
+*/}}
+{{- define "csm-authorization.serviceImage" -}}
+{{- $images := .root.Values.authorization.images -}}
+{{- $value := "" -}}
+{{- if hasKey $images .legacyKey -}}
+  {{- $legacy := index $images .legacyKey -}}
+  {{- if kindIs "map" $legacy -}}
+    {{- $value = $legacy.image | default "" -}}
+  {{- else if $legacy -}}
+    {{- $value = $legacy -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $value -}}
+  {{- $value = index $images "authorization" | default "" -}}
+{{- end -}}
+{{- $value -}}
+{{- end -}}

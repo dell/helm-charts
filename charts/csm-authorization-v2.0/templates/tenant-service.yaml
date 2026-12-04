@@ -69,9 +69,12 @@ spec:
       serviceAccountName: tenant-service
       containers:
       - name: tenant-service
-        image: {{ required "Must provide the tenant-service image." .Values.authorization.images.tenantService.image }}
+        image: {{ required "Must provide the authorization image." (include "csm-authorization.serviceImage" (dict "root" . "legacyKey" "tenantService")) }}
         imagePullPolicy: Always
         env:
+          # Selects the service run by the consolidated csm-authorization image.
+          - name: SERVICE_MODE
+            value: "tenant"
           {{- $str := "" -}}
           {{- $ns := include "custom.namespace" . -}}
           {{- $replicas := .Values.redis.replicas | int }}
@@ -94,6 +97,9 @@ spec:
         - containerPort: 50051
           name: grpc
         volumeMounts:
+        - name: grpc-tls
+          mountPath: /etc/csm-authorization/grpc-tls
+          readOnly: true
         - name: config-volume
           mountPath: /etc/karavi-authorization/config
         - name: csm-config-params
@@ -105,6 +111,9 @@ spec:
           readOnly: true
         {{- end }}
       volumes:
+      - name: grpc-tls
+        secret:
+          secretName: csm-grpc-tls
       - name: config-volume
         secret:
           secretName: {{ $configSecretProviderClass.configSecretName | default "karavi-config-secret" }}

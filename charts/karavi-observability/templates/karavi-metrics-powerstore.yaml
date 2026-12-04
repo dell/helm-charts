@@ -96,6 +96,8 @@ spec:
         imagePullPolicy: IfNotPresent
         image: {{ required "Must provide the authorization sidecar container image." .Values.karaviMetricsPowerstore.authorization.sidecarProxy.image }}
         env:
+          - name: SERVICE_MODE
+            value: "sidecar"
           - name: PROXY_HOST
             value: "{{ .Values.karaviMetricsPowerstore.authorization.proxyHost }}"
           - name: SKIP_CERTIFICATE_VALIDATION

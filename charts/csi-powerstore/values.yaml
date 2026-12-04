@@ -23,41 +23,41 @@
 driverName: "csi-powerstore.dellemc.com"
 # "version" is used to verify the values file matches driver version
 # Not recommend to change
-version: v2.18.2
+version: v2.19.0
 
 # "images" defines every container images used for the driver and its sidecars.
 #  To use your own images, or a private registry, change the values here.
 images:
   # "driver" defines the container image, used for the driver container.
   driver:
-    image: quay.io/dell/container-storage-modules/csi-powerstore:v2.18.2
+    image: quay.io/dell/container-storage-modules/csi-powerstore:v2.19.0
   # CSI sidecars
   attacher:
-    image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
+    image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
   provisioner:
-    image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
+    image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
   snapshotter:
-    image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
+    image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
   resizer:
-    image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
+    image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
   registrar:
-    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
+    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
   healthmonitor:
     image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
 
   # CSI Addons sidecar
   csiAddons:
-    image: quay.io/csiaddons/k8s-sidecar:v0.15.0
+    image: quay.io/csiaddons/k8s-sidecar:v0.15.1
 
   # CSM sidecars
   replication:
-    image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.16.1
+    image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.17.0
   podmon:
-    image: quay.io/dell/container-storage-modules/podmon:v1.17.1
+    image: quay.io/dell/container-storage-modules/podmon:v1.18.0
   metadataretriever:
-    image: quay.io/dell/container-storage-modules/csi-metadata-retriever:v1.15.1
+    image: quay.io/dell/container-storage-modules/csi-metadata-retriever:v1.16.0
   authorization:
-    image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.6.2
+    image: quay.io/dell/container-storage-modules/csm-authorization:v2.7.0
 
 # Represents number of certificate secrets, which user is going to create for ssl authentication. (powerstore-cert-0..powerstore-cert-n)
 # If user does not use certificate, set to 0
@@ -98,6 +98,13 @@ exclusiveAccess: false
 # Allowed Values: true or false
 # Default Value: false
 nfsAutoSelect: false
+
+# zoneTopologyKey: the Kubernetes topology label key used to extract zone information from node
+# topology segments and AccessibilityRequirements for dedicated-system zone provisioning
+# (ER-K8S-BR88942-001-powerstore-multi-az-single-storageclass).
+# Allowed Values: any valid Kubernetes topology label key
+# Default Value: topology.kubernetes.io/zone
+zoneTopologyKey: topology.kubernetes.io/zone
 
 # imagePullPolicy: Policy to determine if the image should be pulled prior to starting the container.
 # Allowed values:
@@ -160,6 +167,19 @@ podmonAPITokenSecret: null
 # Examples: 60s, 5m, 1h
 # Default value: 120s
 apiTimeout: "120s"
+
+# nvmeCliPath: Absolute path to the nvme-cli binary on the worker nodes, used for NVMe/TCP and NVMe/FC.
+# Set this on hosts where nvme-cli is not at a default location, for example immutable
+# operating systems such as Talos, Flatcar, or Bottlerocket.
+# When set, it is injected into the node DaemonSet driver container as X_CSI_NVME_CLI_PATH and is
+# checked before the defaults (/sbin/nvme, /usr/sbin/nvme, /usr/local/sbin/nvme).
+# The path must be absolute and point to a regular executable file (not a symlink or directory).
+# Relative paths and paths containing ".." are rejected and NVMe operations are disabled.
+# Controller pods are not affected.
+# Allowed values: "" or an absolute path
+# Examples: /usr/local/bin/nvme, /opt/nvme-cli/nvme
+# Default value: "" (use the default paths)
+nvmeCliPath: ""
 
 # fsCheck: configure automatic file system check before mount
 fsCheck:
@@ -234,8 +254,8 @@ controller:
     ## timeout: Defines the timeout for csi-provisoner sidecar in seconds
     # Allowed values: Number followed by unit (s)
     # Examples: 60s
-    # Default value: 10s
-    timeout: 10s
+    # Default value: 120s
+    timeout: 120s
   # resizer: allows to enable/disable resizer feature
   resizer:
     # enabled: Enable/Disable volume expansion feature
@@ -263,6 +283,16 @@ controller:
     # Allowed values: Any valid and free port
     # Default value: 8080
     bindPort: 8080
+
+  # zonePoolSelection: configures FR-3 multi-system zone pool selection
+  # When multiple PowerStore systems share the same zone, the driver uses
+  # capacity-based selection to choose the best system for provisioning.
+  zonePoolSelection:
+    # capacityPollInterval: How often the controller polls each system for capacity metrics
+    # Used by the zone-pool selection algorithm to keep the capacity cache current.
+    # Allowed values: Any valid Go duration string (e.g., "30s", "1m", "5m", "10m")
+    # Default value: "5m"
+    capacityPollInterval: "5m"
 
   # replication: allows to configure replication
   # Replication CRDs must be installed before installing driver

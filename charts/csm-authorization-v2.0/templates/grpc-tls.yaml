@@ -1,0 +1,77 @@
+# Mutual TLS for the gRPC links between csm-authorization services
+# (proxy-server / authorization-controller -> storage-service, role-service, tenant-service).
+# A dedicated self-signed CA signs one certificate (server auth + client auth) that is
+# mounted by all of those workloads at /etc/csm-authorization/grpc-tls.
+{{- $ns := include "custom.namespace" . }}
+{{- $namespaces := uniq (list $ns .Release.Namespace) }}
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: csm-grpc-selfsigned
+  namespace: {{ $ns }}
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: csm-grpc-ca
+  namespace: {{ $ns }}
+spec:
+  secretName: csm-grpc-ca
+  isCA: true
+  commonName: csm-authorization-grpc-ca
+  duration: 87600h # 10y
+  renewBefore: 720h # 30d
+  subject:
+    organizations:
+    - dellemc
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: csm-grpc-selfsigned
+    kind: Issuer
+    group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: csm-grpc-ca
+  namespace: {{ $ns }}
+spec:
+  ca:
+    secretName: csm-grpc-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: csm-grpc-tls
+  namespace: {{ $ns }}
+spec:
+  secretName: csm-grpc-tls
+  duration: 2160h # 90d
+  renewBefore: 360h # 15d
+  subject:
+    organizations:
+    - dellemc
+  isCA: false
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  usages:
+    - server auth
+    - client auth
+  dnsNames:
+  {{- range $svc := list "storage-service" "role-service" "tenant-service" }}
+  - {{ $svc }}
+  {{- range $n := $namespaces }}
+  - {{ $svc }}.{{ $n }}
+  - {{ $svc }}.{{ $n }}.svc
+  - {{ $svc }}.{{ $n }}.svc.cluster.local
+  {{- end }}
+  {{- end }}
+  issuerRef:
+    name: csm-grpc-ca
+    kind: Issuer
+    group: cert-manager.io

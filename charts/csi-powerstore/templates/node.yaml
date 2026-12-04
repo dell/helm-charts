@@ -1,3 +1,4 @@
+# yamllint disable-file
 #
 #
 # Copyright © 2020-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
@@ -156,6 +157,8 @@ spec:
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           image: {{ required "Must provide the authorization sidecar container image." .Values.images.authorization.image | quote }}
           env:
+            - name: SERVICE_MODE
+              value: "sidecar"
             - name: PROXY_HOST
               value: "{{ .Values.authorization.proxyHost }}"
             - name: SKIP_CERTIFICATE_VALIDATION
@@ -289,6 +292,10 @@ spec:
               value: /certs
             - name: X_CSI_MODE
               value: node
+            {{- with .Values.nvmeCliPath | default "" | trim }}
+            - name: X_CSI_NVME_CLI_PATH
+              value: {{ . | quote }}
+            {{- end }}
             - name: X_CSI_POWERSTORE_KUBE_NODE_NAME
               valueFrom:
                 fieldRef:
@@ -298,6 +305,10 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.namespace
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
             - name: X_CSI_POWERSTORE_NODE_NAME_PREFIX
               value: {{ .Values.node.nodeNamePrefix }}
             - name: X_CSI_POWERSTORE_NODE_ID_PATH
@@ -341,6 +352,8 @@ spec:
               value: "{{ .Values.nfsServerPort | default 2049 }}"
             - name: X_CSI_POWERSTORE_NFS_AUTO_SELECT
               value: "{{ .Values.nfsAutoSelect }}"
+            - name: X_CSI_POWERSTORE_ZONE_TOPOLOGY_KEY
+              value: {{ .Values.zoneTopologyKey | default "topology.kubernetes.io/zone" | quote }}
             {{- if eq .Values.connection.enableCHAP  true }}
             - name: X_CSI_POWERSTORE_ENABLE_CHAP
               value: "true"
@@ -456,6 +469,7 @@ spec:
               mountPath: /etc/multipath.conf
             - name: noderoot
               mountPath: /noderoot
+              mountPropagation: "HostToContainer"
             - name: powerstore-config
               mountPath: /powerstore-config
             - name: powerstore-config-params

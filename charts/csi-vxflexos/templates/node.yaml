@@ -1,3 +1,10 @@
+# yamllint disable-file
+{{- /* nvmeCliPath must not sit directly under the host root: exposing such a binary to the
+     node container would require host-mounting /, so rendering fails with a clear message. */}}
+{{- $nvmeCliPathCheck := .Values.nvmeCliPath | default "" | trim }}
+{{- if and $nvmeCliPathCheck (isAbs $nvmeCliPathCheck) (eq ($nvmeCliPathCheck | clean | dir) "/") }}
+{{- fail (printf "nvmeCliPath %q is not supported: the nvme-cli binary must be in a subdirectory, not directly under the host root (/); mounting / would expose the whole host filesystem. Example: /opt/nvme-cli/nvme" $nvmeCliPathCheck) }}
+{{- end }}
 {{- $authorizationConfigSecret := lookup "v1" "Secret" .Release.Namespace "karavi-authorization-config" }}
 ---
 apiVersion: v1
@@ -13,7 +20,7 @@ metadata:
 rules:
   - apiGroups: [""]
     resources: ["persistentvolumes"]
-    verbs: ["create", "delete", "get", "list", "watch"]
+    verbs: ["create", "delete", "get", "list", "watch", "patch"]
   - apiGroups: [""]
     resources: ["persistentvolumeclaims"]
     verbs: ["get", "list", "watch", "update"]
@@ -220,6 +227,8 @@ spec:
           image: {{ required "Must provide the authorization sidecar container image." .Values.images.authorization.image }}
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           env:
+            - name: SERVICE_MODE
+              value: "sidecar"
             - name: PROXY_HOST
               value: "{{ .Values.authorization.proxyHost }}"
             - name: SKIP_CERTIFICATE_VALIDATION
@@ -269,6 +278,10 @@ spec:
               value: unix://{{ .Values.kubeletConfigDir }}/plugins/vxflexos.emc.dell.com/csi_sock
             - name: X_CSI_MODE
               value: node
+            {{- with .Values.nvmeCliPath | default "" | trim }}
+            - name: X_CSI_NVME_CLI_PATH
+              value: {{ . | quote }}
+            {{- end }}
             - name: X_CSI_PRIVATE_MOUNT_DIR
               value: "{{ .Values.kubeletConfigDir }}/plugins/vxflexos.emc.dell.com/disks"
             - name: X_CSI_ALLOW_RWO_MULTI_POD_ACCESS
@@ -416,6 +429,16 @@ spec:
             - name: usrsbin
               mountPath: /noderoot/usr/sbin
               readOnly: true
+            - name: usrlocalsbin
+              mountPath: /noderoot/usr/local/sbin
+              readOnly: true
+            {{- $nvmeCliPath := .Values.nvmeCliPath | default "" | trim }}
+            {{- $nvmeDir := $nvmeCliPath | clean | dir }}
+            {{- if and $nvmeCliPath (isAbs $nvmeCliPath) (not (has $nvmeDir (list "/sbin" "/usr/sbin" "/usr/local/sbin"))) }}
+            - name: nvmeconfigpath
+              mountPath: /noderoot{{ $nvmeDir }}
+              readOnly: true
+            {{- end }}
             # host glibc + libs (so chroot uses host loader + libraries)
             - name: lib64
               mountPath: /noderoot/lib64
@@ -629,6 +652,18 @@ spec:
           hostPath:
             path: /usr/sbin
             type: Directory
+        - name: usrlocalsbin
+          hostPath:
+            path: /usr/local/sbin
+            type: Directory
+        {{- $nvmeCliPath := .Values.nvmeCliPath | default "" | trim }}
+        {{- $nvmeDir := $nvmeCliPath | clean | dir }}
+        {{- if and $nvmeCliPath (isAbs $nvmeCliPath) (not (has $nvmeDir (list "/sbin" "/usr/sbin" "/usr/local/sbin"))) }}
+        - name: nvmeconfigpath
+          hostPath:
+            path: {{ $nvmeDir }}
+            type: Directory
+        {{- end }}
         - name: lib64
           hostPath:
             path: /lib64

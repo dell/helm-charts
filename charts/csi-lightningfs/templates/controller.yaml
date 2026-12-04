@@ -206,6 +206,7 @@ spec:
               mountPath: /lightningfs-config
             - name: noderoot
               mountPath: /noderoot
+              mountPropagation: "HostToContainer"
       volumes:
         - name: noderoot
           hostPath:

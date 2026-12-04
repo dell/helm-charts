@@ -16,4 +16,4 @@ sentinel: sentinel
 replicas: 5
 images:
   redis:
-    image: redis:8.2.0-alpine
+    image: redis:8.12.0-alpine

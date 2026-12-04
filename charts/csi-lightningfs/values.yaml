@@ -1,21 +1,21 @@
 ---
 # "version" is used to verify the values file matches driver version
 # Not recommend to change
-version: v1.1.1
+version: v1.2.0
 
 # "images" defines every container images used for the driver and its sidecars.
 #  To use your own images, or a private registry, change the values here.
 images:
   # "driver" defines the container image, used for the driver container.
   driver:
-    image: quay.io/dell/container-storage-modules/csi-lightningfs:v1.1.1
+    image: quay.io/dell/container-storage-modules/csi-lightningfs:v1.2.0
   # CSI sidecars
   attacher:
-    image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
+    image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
   provisioner:
-    image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
+    image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
   registrar:
-    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
+    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
   healthmonitor:
     image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
 
@@ -80,7 +80,7 @@ controller:
   controllerCount: 2
 
   # volumeNamePrefix: Prefix of PersistentVolume names created
-  # Allowed values: string
+  # Allowed values: string of letters, digits, '_', '.' and '-'
   # Default value: csivol
   volumeNamePrefix: csivol
 

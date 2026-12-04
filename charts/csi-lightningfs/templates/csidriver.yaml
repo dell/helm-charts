@@ -7,5 +7,4 @@ spec:
   podInfoOnMount: true
   volumeLifecycleModes:
     - Persistent
-    - Ephemeral
   fsGroupPolicy: {{ .Values.fsGroupPolicy }}

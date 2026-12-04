@@ -140,44 +140,44 @@ global:
 
 # Current version of the driver
 # Don't modify this value as this value will be used by the install script
-version: "v2.18.3"
+version: "v2.19.0"
 
 # "images" defines every container images used for the driver and its sidecars.
 #  To use your own images, or a private registry, change the values here.
 images:
   # "driver" defines the container image, used for the driver container.
   driver:
-    image: quay.io/dell/container-storage-modules/csi-powermax:v2.18.3
+    image: quay.io/dell/container-storage-modules/csi-powermax:v2.19.0
   csireverseproxy:
-    image: quay.io/dell/container-storage-modules/csipowermax-reverseproxy:v2.17.2
+    image: quay.io/dell/container-storage-modules/csipowermax-reverseproxy:v2.18.0
   # CSI sidecars
   attacher:
-    image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
+    image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
   provisioner:
-    image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
+    image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
   snapshotter:
-    image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
+    image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
   resizer:
-    image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
+    image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
   registrar:
-    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
+    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
   healthmonitor:
     image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
   # CSI Addons sidecar
   csiAddons:
-    image: quay.io/csiaddons/k8s-sidecar:v0.15.0
+    image: quay.io/csiaddons/k8s-sidecar:v0.15.1
   # CSM sidecars
   replication:
-    image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.16.1
+    image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.17.0
   authorization:
-    image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.6.2
+    image: quay.io/dell/container-storage-modules/csm-authorization:v2.7.0
   migration:
-    image: quay.io/dell/container-storage-modules/dell-csi-migrator:v1.12.1
+    image: quay.io/dell/container-storage-modules/dell-csi-migrator:v1.11.0
   podmon:
-    image: quay.io/dell/container-storage-modules/podmon:v1.17.1
+    image: quay.io/dell/container-storage-modules/podmon:v1.18.0
   # Node rescan sidecar does a rescan on nodes for identifying new paths
   noderescan:
-    image: quay.io/dell/container-storage-modules/dell-csi-node-rescanner:v1.11.1
+    image: quay.io/dell/container-storage-modules/dell-csi-node-rescanner:v1.10.0
 ## K8S/DRIVER ATTRIBUTES
 ########################
 # customDriverName: If enabled, sets the driver name to the
@@ -285,6 +285,19 @@ metroSiteFailureHandling:
   queueHardLimit: 100
   reconciliationBackoffSeconds: 5
 
+# nvmeCliPath: Absolute path to the nvme-cli binary on the worker nodes, used for NVMe/TCP and NVMe/FC.
+# Set this on hosts where nvme-cli is not at a default location, for example immutable
+# operating systems such as Talos, Flatcar, or Bottlerocket.
+# When set, it is injected into the node DaemonSet driver container as X_CSI_NVME_CLI_PATH and is
+# checked before the defaults (/sbin/nvme, /usr/sbin/nvme, /usr/local/sbin/nvme).
+# The path must be absolute and point to a regular executable file (not a symlink or directory).
+# Relative paths and paths containing ".." are rejected and NVMe operations are disabled.
+# Controller pods are not affected.
+# Allowed values: "" or an absolute path
+# Examples: /usr/local/bin/nvme, /opt/nvme-cli/nvme
+# Default value: "" (use the default paths)
+nvmeCliPath: ""
+
 # controller: configure controller specific parameters
 controller:
   # Metro site-failure handling configuration
@@ -320,6 +333,20 @@ controller:
   # Allowed values: n, where n > 0
   # Default value: None
   controllerCount: 2
+
+  # strictTopology: Adds the --strict-topology argument to the external-provisioner sidecar.
+  # With volumeBindingMode WaitForFirstConsumer, the provisioner then passes only the topology
+  # of the node selected by the scheduler to the driver. Without it, the request also lists the
+  # other eligible zones, and when no SYMID is set the driver may select an array in a zone
+  # that the scheduled node cannot reach (ControllerPublish/NodeStage then fail).
+  # Enable it for multi-zone deployments where arrays are not accessible from every zone.
+  # The default is false so that existing deployments are unchanged on upgrade and arrays
+  # shared across zones are not restricted to a single zone.
+  # Allowed values:
+  #   true - pass --strict-topology to the external-provisioner
+  #   false - do not pass --strict-topology
+  # Default value: false
+  strictTopology: false
 
   # volumeNamePrefix: Define a prefix that is prepended to volumes.
   # THIS MUST BE ALL LOWER CASE.

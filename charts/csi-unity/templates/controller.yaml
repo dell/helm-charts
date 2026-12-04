@@ -1,14 +1,15 @@
+# yamllint disable-file
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: {{ .Release.Name }}-controller
-  namespace: {{ .Release.Namespace }}
+  name: '{{ .Release.Name }}-controller'
+  namespace: '{{ .Release.Namespace }}'
 ---
 # ClusterRole for Cluster-specific Permissions
 kind: ClusterRole
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
-  name: {{ .Release.Name }}-controller
+  name: '{{ .Release.Name }}-controller'
 rules:
   - apiGroups: [""]
     resources: ["events"]
@@ -213,7 +214,9 @@ spec:
           image: {{ required "Must provide the CSI provisioner container image." .Values.images.provisioner.image }}
           args:
             - "--csi-address=$(ADDRESS)"
-            - "--volume-name-prefix={{ required "Must provide a Volume Name Prefix." .Values.controller.volumeNamePrefix }}"
+            - >-
+              --volume-name-prefix={{ required "Must provide a Volume Name Prefix."
+              .Values.controller.volumeNamePrefix }}
             - "--volume-name-uuid-length=10"
             - "--timeout=180s"
             - "--worker-threads=6"
@@ -223,6 +226,7 @@ spec:
             - "--leader-election"
             - "--leader-election-namespace={{ .Release.Namespace }}"
             - "--default-fstype={{ .Values.defaultFsType | default "ext4" }}"
+            - "--extra-create-metadata"
             - "--enable-capacity={{ (include "csi-unity.isStorageCapacitySupported" .) | default false }}"
             - "--capacity-ownerref-level=2"
             - "--capacity-poll-interval={{ .Values.storageCapacity.pollInterval | default "5m" }}"
@@ -246,7 +250,9 @@ spec:
           image: {{ required "Must provide the CSI snapshotter container image. " .Values.images.snapshotter.image }}
           args:
             - "--csi-address=$(ADDRESS)"
-            - "--snapshot-name-prefix={{ required "Must privided a Snapshot Name Prefix" .Values.controller.snapshot.snapNamePrefix }}"
+            - >-
+              --snapshot-name-prefix={{ required "Must privided a Snapshot Name Prefix"
+              .Values.controller.snapshot.snapNamePrefix }}
             - "--snapshot-name-uuid-length=10"
             - "--timeout=360s"
             - "--v=5"
@@ -343,8 +349,8 @@ spec:
           emptyDir:
         - name: unity-config
           configMap:
-              name: {{ .Release.Name }}-config-params
+              name: '{{ .Release.Name }}-config-params'
         - name: unity-secret
           secret:
-              secretName: {{ .Release.Name }}-creds
+              secretName: '{{ .Release.Name }}-creds'
 ---

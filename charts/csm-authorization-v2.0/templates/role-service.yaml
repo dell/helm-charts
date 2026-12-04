@@ -46,20 +46,29 @@ spec:
       serviceAccountName: role-service
       containers:
       - name: role-service
-        image: {{ required "Must provide the role-service image." .Values.authorization.images.roleService.image }}
+        image: {{ required "Must provide the authorization image." (include "csm-authorization.serviceImage" (dict "root" . "legacyKey" "roleService")) }}
         imagePullPolicy: Always
         ports:
         - containerPort: 50051
           name: grpc
         env:
+          # Selects the service run by the consolidated csm-authorization image.
+          - name: SERVICE_MODE
+            value: "role"
           - name: NAMESPACE
             value: {{ include "custom.namespace" . }}
         volumeMounts:
+        - name: grpc-tls
+          mountPath: /etc/csm-authorization/grpc-tls
+          readOnly: true
         - name: config-volume
           mountPath: /etc/karavi-authorization/config
         - name: csm-config-params
           mountPath: /etc/karavi-authorization/csm-config-params
       volumes:
+      - name: grpc-tls
+        secret:
+          secretName: csm-grpc-tls
       - name: config-volume
         secret:
           secretName: {{ .Values.config.configSecretProviderClass.configSecretName | default "karavi-config-secret" }}

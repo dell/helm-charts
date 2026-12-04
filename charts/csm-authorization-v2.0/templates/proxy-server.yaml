@@ -11,56 +11,6 @@
 {{- $allSPCNames = compact $allSPCNames }}
 {{- $allSPCNames = uniq $allSPCNames }}
 ---
-# Grant OPA/kube-mgmt read-only access to resources. This lets kube-mgmt
-# list configmaps to be loaded into OPA as policies.
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name:  csm-auth-view
-rules:
-  - apiGroups: [""]
-    resources: ["configmaps"]
-    verbs: ["get", "list", "watch"]
----
-kind: ClusterRoleBinding
-apiVersion: rbac.authorization.k8s.io/v1
-metadata:
-  name: opa-viewer
-roleRef:
-  kind: ClusterRole
-  name:  csm-auth-view
-  apiGroup: rbac.authorization.k8s.io
-subjects:
-- kind: Group
-  name: system:serviceaccounts:{{ include "custom.namespace" . }}
-  apiGroup: rbac.authorization.k8s.io
----
-# Define role for OPA/kube-mgmt to update configmaps with policy status.
-kind: Role
-apiVersion: rbac.authorization.k8s.io/v1
-metadata:
-  namespace: {{ include "custom.namespace" . }}
-  name: configmap-modifier
-rules:
-- apiGroups: [""]
-  resources: ["configmaps"]
-  verbs: ["update", "patch"]
----
-# Grant OPA/kube-mgmt role defined above.
-kind: RoleBinding
-apiVersion: rbac.authorization.k8s.io/v1
-metadata:
-  namespace: {{ include "custom.namespace" . }}
-  name: opa-configmap-modifier
-roleRef:
-  kind: Role
-  name: configmap-modifier
-  apiGroup: rbac.authorization.k8s.io
-subjects:
-- kind: Group
-  name: system:serviceaccounts:{{ include "custom.namespace" . }}
-  apiGroup: rbac.authorization.k8s.io
----
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -90,6 +40,32 @@ subjects:
 roleRef:
   kind: ClusterRole
   name: proxy-server
+  apiGroup: rbac.authorization.k8s.io
+---
+# Allow the proxy-server to read the roles ConfigMap used for policy evaluation.
+kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: proxy-server-configmap-reader
+  namespace: {{ include "custom.namespace" . }}
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["common"]
+    verbs: ["get", "list", "watch"]
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: proxy-server-configmap-reader
+  namespace: {{ include "custom.namespace" . }}
+subjects:
+  - kind: ServiceAccount
+    name: proxy-server
+    namespace: {{ include "custom.namespace" . }}
+roleRef:
+  kind: Role
+  name: proxy-server-configmap-reader
   apiGroup: rbac.authorization.k8s.io
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -144,9 +120,12 @@ spec:
       serviceAccount: proxy-server
       containers:
       - name: proxy-server
-        image: {{ required "Must provide the proxy-server image." .Values.authorization.images.proxyService.image }}
+        image: {{ required "Must provide the authorization image." (include "csm-authorization.serviceImage" (dict "root" . "legacyKey" "proxyService")) }}
         imagePullPolicy: Always
         env:
+          # Selects the service run by the consolidated csm-authorization image.
+          - name: SERVICE_MODE
+            value: "proxy"
           {{- $str := "" -}}
           {{- $ns := include "custom.namespace" . -}}
           {{- $replicas := .Values.redis.replicas | int }}
@@ -188,6 +167,9 @@ spec:
           protocol: TCP
         {{- end }}
         volumeMounts:
+        - name: grpc-tls
+          mountPath: /etc/csm-authorization/grpc-tls
+          readOnly: true
         - name: config-volume
           mountPath: /etc/karavi-authorization/config
         - name: csm-config-params
@@ -203,24 +185,10 @@ spec:
           mountPath: /etc/metrics-tls
           readOnly: true
         {{- end }}
-      - name: opa
-        image: {{ required "Must provide the openpolicyagent image." .Values.authorization.images.opa.image }}
-        imagePullPolicy: IfNotPresent
-        args:
-        - "run"
-        - "--ignore=."
-        - "--server"
-        - "--log-level=debug"
-        ports:
-        - name: http
-          containerPort: 8181
-      - name: kube-mgmt
-        image: {{ required "Must provide the opaKubeMgmt image." .Values.authorization.images.opaKubeMgmt.image }}
-        imagePullPolicy: IfNotPresent
-        args:
-        - "--namespaces={{ include "custom.namespace" . }}"
-        - "--enable-data"
       volumes:
+      - name: grpc-tls
+        secret:
+          secretName: csm-grpc-tls
       - name: config-volume
         secret:
           secretName: {{ $configSecretProviderClass.configSecretName | default "karavi-config-secret" }}
