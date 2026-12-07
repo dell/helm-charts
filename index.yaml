@@ -1315,6 +1315,16 @@ entries:
     version: 0.1.0
   cosi:
   - apiVersion: v2
+    appVersion: 1.3.0
+    created: "2026-12-07T22:05:48.754150841Z"
+    description: Container Object Storage Interface (COSI) Driver for Dell ObjectScale
+    digest: a1f4c3eeae83f9b8d4921c6b4934c751805efafa7d3a06cfb9429eafe62e732f
+    name: cosi
+    type: application
+    urls:
+    - https://github.com/dell/helm-charts/releases/download/cosi-1.3.0/cosi-1.3.0.tgz
+    version: 1.3.0
+  - apiVersion: v2
     appVersion: 1.2.1
     created: "2026-11-19T16:38:34.366778885Z"
     description: Container Object Storage Interface (COSI) Driver for Dell ObjectScale
@@ -1405,6 +1415,26 @@ entries:
     - https://github.com/dell/helm-charts/releases/download/cosi-0.1.0/cosi-0.1.0.tgz
     version: 0.1.0
   csi-isilon:
+  - apiVersion: v2
+    appVersion: 2.19.0
+    created: "2026-12-07T22:05:49.006337982Z"
+    description: 'PowerScale CSI (Container Storage Interface) driver Kubernetes integration.
+      This chart includes everything required to provision via CSI as well as an Isilon
+      StorageClass. '
+    digest: 96d492cd0011662c6ec590fd36e9abe1ce12ba808c094796afee1e6f80a1b362
+    keywords:
+    - csi
+    - storage
+    kubeVersion: '>= 1.25.0'
+    maintainers:
+    - name: DellEMC
+    name: csi-isilon
+    sources:
+    - https://github.com/dell/csi-isilon
+    type: application
+    urls:
+    - https://github.com/dell/helm-charts/releases/download/csi-isilon-2.19.0/csi-isilon-2.19.0.tgz
+    version: 2.19.0
   - apiVersion: v2
     appVersion: 2.18.2
     created: "2026-11-19T16:38:34.54523645Z"
@@ -1807,6 +1837,24 @@ entries:
     version: 2.7.0
   csi-lightningfs:
   - apiVersion: v2
+    appVersion: 1.2.0
+    created: "2026-12-07T22:05:49.24599578Z"
+    description: 'LightningFS CSI (Container Storage Interface) driver Kubernetes
+      integration. This chart includes everything required to provision via CSI as
+      well as a LightningFS storage class '
+    digest: 41bac51bfdcdd17beb92ce8c12b085c7b28f8285b369a2f5220d94e5b7fab651
+    keywords:
+    - csi
+    - storage
+    kubeVersion: '>= 1.24.0'
+    maintainers:
+    - name: DellEMC
+    name: csi-lightningfs
+    type: application
+    urls:
+    - https://github.com/dell/helm-charts/releases/download/csi-lightningfs-1.2.0/csi-lightningfs-1.2.0.tgz
+    version: 1.2.0
+  - apiVersion: v2
     appVersion: 1.1.1
     created: "2026-11-19T16:38:34.742926239Z"
     description: 'LightningFS CSI (Container Storage Interface) driver Kubernetes
@@ -1861,6 +1909,33 @@ entries:
     - https://github.com/dell/helm-charts/releases/download/csi-lightningfs-1.0.0/csi-lightningfs-1.0.0.tgz
     version: 1.0.0
   csi-powermax:
+  - apiVersion: v2
+    appVersion: 2.19.0
+    created: "2026-12-07T22:05:49.489885454Z"
+    dependencies:
+    - condition: required
+      name: csireverseproxy
+      repository: ""
+      version: 2.18.0
+    description: 'PowerMax CSI (Container Storage Interface) driver Kubernetes integration.
+      This chart includes everything required to provision via CSI as well as a PowerMax
+      StorageClass. '
+    digest: 0f6e97422a136ee20ccc9681fbf150ebb6d51313bd426d495be613aff982745b
+    home: https://github.com/dell/csi-powermax
+    icon: https://avatars1.githubusercontent.com/u/20958494?s=200&v=4
+    keywords:
+    - csi
+    - storage
+    kubeVersion: '>= 1.25.0'
+    maintainers:
+    - name: DellEMC
+    name: csi-powermax
+    sources:
+    - https://github.com/dell/csi-powermax
+    type: application
+    urls:
+    - https://github.com/dell/helm-charts/releases/download/csi-powermax-2.19.0/csi-powermax-2.19.0.tgz
+    version: 2.19.0
   - apiVersion: v2
     appVersion: 2.18.3
     created: "2026-11-19T16:38:34.900346941Z"
@@ -2510,6 +2585,32 @@ entries:
     version: 2.6.0
   csi-powerstore:
   - apiVersion: v2
+    appVersion: 2.19.0
+    created: "2026-12-07T22:05:49.703911435Z"
+    dependencies:
+    - condition: disasterRecovery.enabled
+      name: csm-disaster-recovery
+      repository: file://../csm-disaster-recovery
+      version: 1.3.0
+    description: 'PowerStore CSI (Container Storage Interface) driver Kubernetes integration.
+      This chart includes everything required to provision via CSI as well as a PowerStore
+      StorageClass. '
+    digest: 730816dd7fa77269afee70de2a6e91a206217d15ca36df4ff073101c286cb472
+    home: https://github.com/dell/csi-powerstore
+    keywords:
+    - csi
+    - storage
+    kubeVersion: '>= 1.25.0'
+    maintainers:
+    - name: DellEMC
+    name: csi-powerstore
+    sources:
+    - https://github.com/dell/csi-powerstore
+    type: application
+    urls:
+    - https://github.com/dell/helm-charts/releases/download/csi-powerstore-2.19.0/csi-powerstore-2.19.0.tgz
+    version: 2.19.0
+  - apiVersion: v2
     appVersion: 2.18.2
     created: "2026-11-19T16:38:35.13278964Z"
     dependencies:
@@ -2955,6 +3056,26 @@ entries:
     version: 2.6.0
   csi-unity:
   - apiVersion: v2
+    appVersion: 2.19.0
+    created: "2026-12-07T22:05:49.916423203Z"
+    description: 'Unity XT CSI (Container Storage Interface) driver Kubernetes integration.
+      This chart includes everything required to provision via CSI as well as a Unity
+      XT StorageClass. '
+    digest: 1b44e56c837aac673d032fc9a46d3cff16659214a0f16cdaa029777445d6950a
+    keywords:
+    - csi
+    - storage
+    kubeVersion: '>= 1.25.0'
+    maintainers:
+    - name: DellEMC
+    name: csi-unity
+    sources:
+    - https://github.com/dell/csi-unity
+    type: application
+    urls:
+    - https://github.com/dell/helm-charts/releases/download/csi-unity-2.19.0/csi-unity-2.19.0.tgz
+    version: 2.19.0
+  - apiVersion: v2
     appVersion: 2.18.1
     created: "2026-11-19T16:38:35.294763815Z"
     description: 'Unity XT CSI (Container Storage Interface) driver Kubernetes integration.
@@ -3275,6 +3396,25 @@ entries:
     - https://github.com/dell/helm-charts/releases/download/csi-unity-2.7.0/csi-unity-2.7.0.tgz
     version: 2.7.0
   csi-vxflexos:
+  - apiVersion: v2
+    appVersion: 2.19.0
+    created: "2026-12-07T22:05:50.118239124Z"
+    description: 'VxFlex OS CSI (Container Storage Interface) driver Kubernetes integration.
+      This chart includes everything required to provision via CSI as well as a VxFlex
+      OS StorageClass. '
+    digest: a0dbf2e6498dbdcec1e865e0e63727163d45414264f8d6b3525077075d262fda
+    keywords:
+    - csi
+    - storage
+    kubeVersion: '>= 1.25.0'
+    maintainers:
+    - name: DellEMC
+    name: csi-vxflexos
+    sources:
+    - https://github.com/dell/csi-vxflexos
+    urls:
+    - https://github.com/dell/helm-charts/releases/download/csi-vxflexos-2.19.0/csi-vxflexos-2.19.0.tgz
+    version: 2.19.0
   - apiVersion: v2
     appVersion: 2.18.1
     created: "2026-11-19T16:38:35.446703647Z"
@@ -3790,6 +3930,32 @@ entries:
     - https://github.com/dell/helm-charts/releases/download/csm-application-mobility-0.1.0/csm-application-mobility-0.1.0.tgz
     version: 0.1.0
   csm-authorization:
+  - apiVersion: v2
+    appVersion: 2.7.0
+    created: "2026-12-07T22:05:50.350696808Z"
+    dependencies:
+    - condition: required
+      name: redis
+      repository: ""
+      version: 0.1.0
+    - condition: cert-manager.enabled
+      name: cert-manager
+      repository: https://charts.jetstack.io
+      version: 1.10.0
+    - condition: nginx-gateway-fabric.enabled
+      name: nginx-gateway-fabric
+      repository: oci://ghcr.io/nginx/charts
+      version: 2.4.2
+    description: 'CSM for Authorization is part of the [Container Storage Modules](https://github.com/dell/csm)
+      open source suite of Kubernetes storage enablers for Dell EMC storage products.  CSM
+      for Authorization provides storage and Kubernetes administrators the ability
+      to apply RBAC for Dell CSI Drivers. '
+    digest: a8dfb2307e9d1e50f9338c6bdbc3b96a6f31a28436673cc5e9ca5bd8d7030268
+    name: csm-authorization
+    type: application
+    urls:
+    - https://github.com/dell/helm-charts/releases/download/csm-authorization-2.7.0/csm-authorization-2.7.0.tgz
+    version: 2.7.0
   - apiVersion: v2
     appVersion: 2.6.2
     created: "2026-11-19T16:38:35.675308942Z"
@@ -4390,6 +4556,19 @@ entries:
     version: 1.3.0
   csm-disaster-recovery:
   - apiVersion: v2
+    appVersion: 1.3.0
+    created: "2026-12-07T22:05:50.61193901Z"
+    description: 'CSM for Disaster Recovery is part of the [Container Storage Modules](https://github.com/dell/csm)
+      open source suite of Kubernetes storage enablers for Dell EMC storage products.
+      CSM for Disaster Recovery sets the Container Resource Definitions for Disaster
+      Recovery. '
+    digest: 5e8e55f61c2b4be6dfd2973a20ba742e96f2d20eada2d784d5eda4886fc1bb43
+    name: csm-disaster-recovery
+    type: application
+    urls:
+    - https://github.com/dell/helm-charts/releases/download/csm-disaster-recovery-1.3.0/csm-disaster-recovery-1.3.0.tgz
+    version: 1.3.0
+  - apiVersion: v2
     appVersion: 1.2.1
     created: "2026-11-19T16:38:35.832132659Z"
     description: 'CSM for Disaster Recovery is part of the [Container Storage Modules](https://github.com/dell/csm)
@@ -4491,6 +4670,16 @@ entries:
     - https://github.com/dell/helm-charts/releases/download/csm-installer-1.0.0/csm-installer-1.0.0.tgz
     version: 1.0.0
   csm-replication:
+  - apiVersion: v2
+    appVersion: 1.17.0
+    created: "2026-12-07T22:05:50.912484783Z"
+    description: 'CSM for Replication helm charts '
+    digest: c55e86bbd6f35c3528ce2074552a94bba3b34d4c9478f302012ea1ccf707c210
+    name: csm-replication
+    type: application
+    urls:
+    - https://github.com/dell/helm-charts/releases/download/csm-replication-1.17.0/csm-replication-1.17.0.tgz
+    version: 1.17.0
   - apiVersion: v2
     appVersion: 1.16.1
     created: "2026-11-19T16:38:36.029566815Z"
@@ -4663,6 +4852,24 @@ entries:
     - https://github.com/dell/helm-charts/releases/download/karavi-metrics-powerflex-0.1.0/karavi-metrics-powerflex-0.1.0.tgz
     version: 0.1.0
   karavi-observability:
+  - apiVersion: v2
+    appVersion: 1.17.0
+    created: "2026-12-07T22:05:51.176888256Z"
+    dependencies:
+    - condition: cert-manager.enabled
+      name: cert-manager
+      repository: https://charts.jetstack.io
+      version: 1.10.0
+    description: CSM for Observability is part of the [Container Storage Modules](https://github.com/dell/csm)
+      open source suite of Kubernetes storage enablers for Dell EMC storage products.
+      CSM for Observability provides Kubernetes administrators with visibility into
+      metrics and topology data related to containerized storage.
+    digest: 267ef7b271acf061339465fb056dac9650a4c10576cc6f0e34ef0c19e014a808
+    name: karavi-observability
+    type: application
+    urls:
+    - https://github.com/dell/helm-charts/releases/download/karavi-observability-1.17.0/karavi-observability-1.17.0.tgz
+    version: 1.17.0
   - apiVersion: v2
     appVersion: 1.16.1
     created: "2026-11-19T16:38:36.21747526Z"
@@ -5190,4 +5397,4 @@ entries:
     urls:
     - https://github.com/dell/helm-charts/releases/download/karavi-topology-0.1.0/karavi-topology-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-04T18:43:04.674961579Z"
+generated: "2026-12-07T22:05:51.177632227Z"
