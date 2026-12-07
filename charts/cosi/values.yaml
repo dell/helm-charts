@@ -7,7 +7,7 @@ version: v1.2.1
 #  To use your own images, or a private registry, change the values here.
 images:
   provisioner:
-    image: quay.io/dell/container-storage-modules/cosi:v1.2.1
+    image: quay.io/dell/container-storage-modules/cosi:v1.3.0
   sidecar:
     image: gcr.io/k8s-staging-sig-storage/objectstorage-sidecar:release-0.2
 
