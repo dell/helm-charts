@@ -179,12 +179,12 @@ csi-powermax:
     authorization:
       image: quay.io/dell/container-storage-modules/csm-authorization:v2.7.0
     migration:
-      image: quay.io/dell/container-storage-modules/dell-csi-migrator:v1.10.0
+      image: quay.io/dell/container-storage-modules/dell-csi-migrator:v1.13.0
     podmon:
       image: quay.io/dell/container-storage-modules/podmon:v1.18.0
     # Node rescan sidecar does a rescan on nodes for identifying new paths
     noderescan:
-      image: quay.io/dell/container-storage-modules/dell-csi-node-rescanner:v1.11.0
+      image: quay.io/dell/container-storage-modules/dell-csi-node-rescanner:v1.12.0
   clusterPrefix: ABC
   portGroups: PortGroup1, PortGroup2, PortGroup3
   controller:
