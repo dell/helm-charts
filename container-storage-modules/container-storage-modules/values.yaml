@@ -27,15 +27,15 @@ csi-powerstore:
       image: quay.io/dell/container-storage-modules/csi-powerstore:v2.19.0
     # CSI sidecars
     attacher:
-      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
+      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
     provisioner:
-      image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
+      image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
     snapshotter:
-      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
+      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
     resizer:
-      image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
+      image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
     registrar:
-      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
+      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
     healthmonitor:
       image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
     csiAddons:
@@ -160,15 +160,15 @@ csi-powermax:
       image: quay.io/dell/container-storage-modules/csipowermax-reverseproxy:v2.18.0
     # CSI sidecars
     attacher:
-      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
+      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
     provisioner:
-      image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
+      image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
     snapshotter:
-      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
+      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
     resizer:
-      image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
+      image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
     registrar:
-      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
+      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
     healthmonitor:
       image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
     csiAddons:
@@ -234,15 +234,15 @@ csi-isilon:
       image: quay.io/dell/container-storage-modules/csi-isilon:v2.19.0
     # CSI sidecars
     attacher:
-      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
+      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
     provisioner:
-      image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
+      image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
     snapshotter:
-      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
+      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
     resizer:
-      image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
+      image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
     registrar:
-      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
+      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
     healthmonitor:
       image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
     # CSM sidecars
@@ -336,15 +336,15 @@ csi-vxflexos:
       image: quay.io/dell/storage/powerflex/sdc:5.2-2
     # CSI sidecars
     attacher:
-      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
+      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
     provisioner:
-      image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
+      image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
     snapshotter:
-      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
+      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
     resizer:
-      image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
+      image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
     registrar:
-      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
+      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
     healthmonitor:
       image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
     # CSM sidecars
@@ -453,15 +453,15 @@ csi-unity:
       image: quay.io/dell/container-storage-modules/csi-unity:v2.19.0
     # CSI sidecars
     attacher:
-      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
+      image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
     provisioner:
-      image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
+      image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
     snapshotter:
-      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
+      image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
     resizer:
-      image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
+      image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
     registrar:
-      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
+      image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
     healthmonitor:
       image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
     # CSM sidecars
